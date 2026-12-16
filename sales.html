@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoAccept Sales</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#10243b">
+<style>
+:root{--navy:#10243b;--ink:#152943;--muted:#74839a;--bg:#f3f6fa;--card:#fff;--line:#e3e9f1;--teal:#089b8d;--blue:#4579ed;--purple:#8262dc;--amber:#eea23c;--red:#cf625b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(120deg,#10243b,#1c4661);color:#fff;padding:22px max(18px,calc((100% - 1180px)/2));box-shadow:0 6px 24px #10243b20}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:24px;margin:0}.subtitle{color:#c2d3e1;margin-top:4px}.stamp{color:#d4e1eb;font-size:12px;text-align:right}
+main{max-width:1180px;margin:22px auto;padding:0 18px 36px}.filters,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 14px #203a5507}.filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:15px;margin-bottom:15px}.filters label{font-size:12px;color:var(--muted);min-width:145px}.filters input,.filters select{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:white}.filters .branch{min-width:220px;flex:1}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:750}.primary{background:var(--navy);color:#fff}.secondary{background:#edf2f8;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:15px}.kpi{padding:14px;border-radius:13px;background:white;border:1px solid var(--line)}.kpi span{font-size:12px;color:var(--muted)}.kpi strong{display:block;font-size:27px;line-height:1.2;margin-top:7px}.kpi small{color:var(--muted);font-size:11px}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:14px}.card{padding:17px;min-width:0;margin-bottom:14px}.card h2{font-size:15px;margin:0 0 12px}.hint{color:var(--muted);font-size:12px;margin:3px 0 13px}.tablewrap{overflow:auto;max-height:560px}.table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}.table th,.table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}.table th:first-child,.table td:first-child{text-align:left}.table th{position:sticky;top:0;background:#f6f8fb;color:#53657a;z-index:1}.linkbtn{padding:2px 7px;border:0;border-radius:7px;background:#edf2f8;color:#163f68;font-weight:700}.branchbtn{border:0;background:none;color:#145a91;padding:0;font-weight:750;text-align:left}.branchbtn:hover{text-decoration:underline}.empty{text-align:center;padding:30px;color:var(--muted);background:#f7f9fc;border-radius:11px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,100px);background:#18344e;color:#fff;padding:10px 15px;border-radius:9px;transition:.2s;z-index:8}.toast.show{transform:translate(-50%,0)}dialog{width:min(480px,calc(100% - 28px));border:0;border-radius:14px;padding:20px;color:var(--ink);box-shadow:0 18px 70px #081c3060}dialog::backdrop{background:#07182b80}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h2{font-size:17px;margin:0}.close{border:0;background:#edf2f8;border-radius:8px;padding:6px 10px}
+.trend{display:flex;align-items:end;gap:5px;height:190px;padding:10px 4px 0;border-bottom:1px solid var(--line);overflow-x:auto}.trendday{height:100%;min-width:20px;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px}.bars{height:160px;width:16px;display:flex;align-items:end;gap:2px}.bar{width:7px;min-height:1px;border-radius:3px 3px 0 0;background:var(--teal)}.bar.claimed{background:var(--blue)}.trendday small{font-size:9px;color:var(--muted)}.legend{display:flex;gap:16px;color:var(--muted);font-size:11px;margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:5px}.dot.blue{background:var(--blue)}.viewhead{display:flex;align-items:center;gap:12px;margin:0 0 12px}.viewhead h2{margin:0;font-size:18px}.back{border:0;background:#e7edf5;color:var(--navy);font-weight:700;padding:8px 12px;border-radius:8px}.hidden{display:none!important}.tid{color:var(--muted);font-size:11px;margin-left:5px;font-weight:400}
+.activebar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 14px;border-radius:11px;background:#f4f7fb;border:1px solid var(--line)}.activebar span{font-size:13px;color:var(--muted,#5b6b7f)}.activebar strong{font-size:22px}
+@media(max-width:850px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:1fr}.top{padding:18px}.stamp{font-size:10px}}
+@media(max-width:540px){main{padding:0 10px 24px;margin:12px auto}.kpis{grid-template-columns:repeat(2,1fr);gap:7px}.kpi{padding:11px;min-height:80px}.kpi strong{font-size:23px}.filters{gap:8px;padding:11px}.filters label,.filters .branch{min-width:calc(50% - 6px);flex:1}.filters button{flex:1}.toprow{align-items:flex-start}h1{font-size:20px}.card{padding:12px}}
+
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi strong{font-size:30px}
+.login{max-width:380px;margin:12vh auto;padding:26px}.login h2{font-size:18px;margin:0 0 6px}.login input{display:block;width:100%;margin:12px 0;padding:11px 12px;border:1px solid var(--line);border-radius:9px}.login .btn{width:100%}.err{color:var(--red);font-size:12px;min-height:18px}
+.spark{display:flex;align-items:end;gap:5px;height:190px;padding:10px 4px 0;border-bottom:1px solid var(--line);overflow-x:auto}.spark div{min-width:22px;flex:1;max-width:46px;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px}.spark i{display:block;width:100%;min-height:1px;border-radius:4px 4px 0 0;background:var(--teal)}.spark small{font-size:9px;color:var(--muted)}
+.note{color:var(--muted);font-size:12px;margin-top:10px}
+@media(max-width:540px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="toprow"><div><h1>AutoAccept Sales</h1><div class="subtitle" id="subtitle">Executive view</div></div><div class="stamp" id="stamp"></div></div></header>
+<main>
+<section id="loginView" class="card login"><h2>Executive access</h2><div class="hint">Enter the access code to view sales.</div><input id="code" type="password" placeholder="Access code" autocomplete="off"><div class="err" id="loginErr"></div><button class="btn primary" id="open">Open</button></section>
+<section id="appView" class="hidden">
+<section class="filters">
+<label>From<input id="from" type="date"></label><label>To<input id="to" type="date"></label>
+<label class="branch">Branch<select id="branch"><option value="">All branches</option></select></label>
+<button class="btn primary" id="load">Refresh</button><button class="btn secondary" id="csv" disabled>Export CSV</button><button class="btn secondary" id="lock">Lock</button>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<article class="card"><h2>Daily sales</h2><div id="trend" class="spark"></div></article>
+<article class="card"><h2>Sales by channel</h2><div id="channels" class="tablewrap"></div></article>
+</div>
+<article class="card"><h2>Sales by branch</h2><div id="branches" class="tablewrap"></div></article>
+<article class="card"><h2>Daily</h2><div id="daily" class="tablewrap"></div></article>
+<p class="note" id="note"></p>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),SB_URL='https://zceliaakxypuuiusjvsb.supabase.co',SB_KEY='sb_publishable_Q1zmARZowPXh6miRA9iuFg_7Uu-w2TL';
+let data=null;
+function getCode(){try{return sessionStorage.getItem('execCode')||''}catch(e){return ''}}
+function setCode(v){try{v?sessionStorage.setItem('execCode',v):sessionStorage.removeItem('execCode')}catch(e){}}
+async function rpc(fn,body){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}if(!r.ok){const e=new Error((d&&d.message)||('HTTP '+r.status));e.denied=!!(d&&/access code/i.test(d.message||''));throw e}return d}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
+function baht(n){return '฿'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0})}
+function bangkokDate(d){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
+function table(id,headers,rows){const el=$(id);el.textContent='';if(!rows.length){el.innerHTML='<div class="empty">No sales for this period</div>';return}const t=document.createElement('table');t.className='table';const h=document.createElement('tr');headers.forEach(x=>{const th=document.createElement('th');th.textContent=x;h.append(th)});const th=document.createElement('thead');th.append(h);t.append(th);const b=document.createElement('tbody');rows.forEach(r=>{const tr=document.createElement('tr');r.forEach(v=>{const td=document.createElement('td');td.textContent=String(v==null?'':v);tr.append(td)});b.append(tr)});t.append(b);el.append(t)}
+function kpi(label,value){const d=document.createElement('div');d.className='kpi';d.innerHTML='<span></span><strong></strong>';d.querySelector('span').textContent=label;d.querySelector('strong').textContent=value;$('kpis').append(d)}
+const CH={LINEMAN:'Lineman',SHOPEE:'Shopee',FULFILLMENT:'Fulfillment',OTHER:'Other / unknown'};
+function render(s){data=s;$('kpis').textContent='';kpi('Sales',baht(s.total));kpi('Sold cases',Number(s.cases||0).toLocaleString('en-US'));kpi('Avg per case',baht(s.avg));
+const days=s.byDay||[],max=Math.max(1,...days.map(x=>Number(x.total)));$('trend').textContent='';days.forEach(x=>{const w=document.createElement('div'),i=document.createElement('i'),l=document.createElement('small');i.style.height=Math.max(2,Number(x.total)/max*150)+'px';i.title=x.day+' · '+baht(x.total)+' · '+x.cases+' cases';l.textContent=x.day.slice(8);w.append(i,l);$('trend').append(w)});
+table('channels',['Channel','Sold cases','Sales'],(s.byChannel||[]).map(x=>[CH[x.channel]||x.channel,x.cases,baht(x.total)]));
+table('branches',['Branch','Sold cases','Sales','Avg per case'],(s.byBranch||[]).map(x=>[x.branchName,x.cases,baht(x.total),baht(x.cases?x.total/x.cases:0)]));
+table('daily',['Date','Sold cases','Sales'],days.slice().reverse().map(x=>[x.day,x.cases,baht(x.total)]));
+$('note').textContent=Number(s.mismatch||0)>0?s.mismatch+' case(s) have an item total that differs from the claim total; figures use the item total.':'';
+$('csv').disabled=!(s.byBranch||[]).length;$('stamp').textContent='Loaded '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',dateStyle:'short',timeStyle:'short'}).format(new Date())}
+function show(loggedIn){$('loginView').classList.toggle('hidden',loggedIn);$('appView').classList.toggle('hidden',!loggedIn)}
+async function load(){const b=$('load');b.disabled=true;b.textContent='Loading…';try{render(await rpc('exec_sales',{p_code:getCode(),p_from:$('from').value,p_to:$('to').value,p_branch:$('branch').value||null}));show(true)}catch(e){if(e.denied){setCode('');show(false);$('loginErr').textContent='Wrong access code'}else toast(e.message)}finally{b.disabled=false;b.textContent='Refresh'}}
+async function start(){const today=bangkokDate(new Date()),from=bangkokDate(new Date(Date.now()-6*864e5));$('from').value=from;$('to').value=today;try{const br=await rpc('dashboard_branches')||[];br.forEach(x=>{const o=document.createElement('option');o.value=x.branchCode;o.textContent=x.branchName;$('branch').append(o)})}catch(e){}if(getCode())load();else show(false)}
+$('open').addEventListener('click',()=>{const v=$('code').value.trim();if(!v)return;setCode(v);$('code').value='';$('loginErr').textContent='';load()});
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('open').click()});
+$('load').addEventListener('click',load);$('lock').addEventListener('click',()=>{setCode('');data=null;show(false)});
+$('csv').addEventListener('click',()=>{if(!data)return;const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Branch','Sold cases','Sales']].concat((data.byBranch||[]).map(x=>[x.branchName,x.cases,x.total])),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='sales_'+$('from').value+'_'+$('to').value+'.csv';a.click()});
+start();
+</script>
+</body>
+</html>
